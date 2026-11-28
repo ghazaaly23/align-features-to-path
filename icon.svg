@@ -1,23 +1,88 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <!-- Background -->
-  <rect width="32" height="32" rx="4" fill="#2c3e50"/>
-  <!-- Alignment path (orange line) -->
-  <polyline points="4,24 10,14 18,18 28,8"
-            stroke="#e67e22" stroke-width="2.5" fill="none"
-            stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Polygon below path -->
-  <polygon points="6,28 14,22 20,25 26,20 26,28"
-           fill="#3498db" fill-opacity="0.5"
-           stroke="#3498db" stroke-width="1.2"/>
-  <!-- Snapping arrows (small vertical ticks) -->
-  <line x1="10" y1="14" x2="10" y2="22" stroke="#2ecc71" stroke-width="1.5"
-        stroke-dasharray="1,1" stroke-linecap="round"/>
-  <line x1="18" y1="18" x2="19" y2="24" stroke="#2ecc71" stroke-width="1.5"
-        stroke-dasharray="1,1" stroke-linecap="round"/>
-  <!-- Vertex dots on path -->
-  <circle cx="4"  cy="24" r="2" fill="#e67e22"/>
-  <circle cx="10" cy="14" r="2" fill="#e67e22"/>
-  <circle cx="18" cy="18" r="2" fill="#e67e22"/>
-  <circle cx="28" cy="8"  r="2" fill="#e67e22"/>
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg" cx="32%" cy="22%" r="95%">
+      <stop offset="0%" stop-color="#23805a"/>
+      <stop offset="55%" stop-color="#115238"/>
+      <stop offset="100%" stop-color="#06291c"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ffe29a"/>
+      <stop offset="45%" stop-color="#ffb82e"/>
+      <stop offset="100%" stop-color="#e77f0a"/>
+    </linearGradient>
+    <linearGradient id="goldDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d98a12"/>
+      <stop offset="100%" stop-color="#9a5206"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c9a6c" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0c3a27" stop-opacity="0.9"/>
+    </linearGradient>
+    <clipPath id="disc"><circle cx="128" cy="128" r="124"/></clipPath>
+    <clipPath id="above"><path d="M -10 -10 H 270 V 186 L 262 186 C 208 168 172 186 128 196 C 86 206 40 172 -6 194 L -10 194 Z"/></clipPath>
+    <clipPath id="below"><path d="M -6,194 C 40,172 86,206 128,196 C 172,186 208,168 262,186 L 262 270 L -6 270 Z"/></clipPath>
+  </defs>
+
+  <circle cx="128" cy="128" r="124" fill="url(#bg)"/>
+
+  <g clip-path="url(#disc)">
+    <!-- soft glow behind the head -->
+    <circle cx="150" cy="104" r="84" fill="#7ce0aa" opacity="0.10"/>
+
+    <!-- parcels below the path (shared boundaries, no gaps) -->
+    <g clip-path="url(#below)">
+      <rect x="-10" y="150" width="280" height="120" fill="url(#ground)"/>
+      <g stroke="#8df0bd" stroke-opacity="0.55" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M 42.1 187.2 L 16.1 262"/><path d="M 91.9 196.2 L 95.9 262"/><path d="M 128 196 L 158 262"/><path d="M 178.6 183.0 L 168.6 262"/><path d="M 228.7 178.9 L 248.7 262"/><path d="M -6 232 C 60 226 120 238 262 228"/></g>
+    </g>
+
+    <!-- gazelle (clipped so the neck sits exactly on the path) -->
+    <g clip-path="url(#above)">
+      <!-- far horn -->
+      <path d="M 158 104 C 156 66 160 40 176 20 C 178 18 181 19 180 22 C 172 42 172 62 176 104 Z" fill="url(#goldDark)"/>
+      <!-- near horn -->
+      <path d="M 146 104 C 138 72 126 58 124 38 C 123 28 126 20 132 14 C 134 12 137 14 136 17 C 133 28 136 40 144 54 C 152 66 162 80 164 104 Z" fill="url(#gold)"/>
+      <g stroke="#a65500" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round">
+        <path d="M 129 34 L 136 36"/><path d="M 129 46 L 137 47"/>
+        <path d="M 134 58 L 142 57"/><path d="M 142 69 L 150 66"/>
+      </g>
+
+      <!-- ear -->
+      <path d="M 128 100 C 112 90 94 78 74 72 C 80 90 96 108 120 118 Z" fill="url(#goldDark)"/>
+      <path d="M 122 102 C 110 94 98 86 86 81 C 92 94 102 104 116 111 Z" fill="#ffd27a" opacity="0.55"/>
+
+      <!-- head + neck -->
+      <path d="M 70 240
+               C 80 206 92 170 106 140
+               C 112 124 118 108 132 96
+               C 142 88 156 86 166 92
+               C 178 100 190 112 200 124
+               C 208 132 212 140 208 148
+               C 205 154 198 156 190 156
+               C 180 157 172 160 166 168
+               C 158 180 156 208 160 240 Z"
+            fill="url(#gold)"/>
+      <!-- cheek / jaw line -->
+      <path d="M 132 128 C 142 144 154 152 168 154" stroke="#b35c00" stroke-opacity="0.45" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <!-- dark facial stripe -->
+      <path d="M 150 104 C 160 112 172 126 182 142" stroke="#b35c00" stroke-opacity="0.35" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- eye -->
+      <ellipse cx="164" cy="112" rx="6" ry="4.4" fill="#0b2a1d" transform="rotate(28 164 112)"/>
+      <circle cx="166" cy="110.6" r="1.6" fill="#fff" opacity="0.9"/>
+      <!-- nose -->
+      <ellipse cx="204" cy="141" rx="3.6" ry="2.6" fill="#5c2b00" opacity="0.8" transform="rotate(30 204 141)"/>
+      <!-- mouth -->
+      <path d="M 202 150 C 196 150 190 151 184 153" stroke="#9a4d00" stroke-opacity="0.6" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- alignment path -->
+    <path d="M -6,194 C 40,172 86,206 128,196 C 172,186 208,168 262,186" fill="none" stroke="#06291c" stroke-opacity="0.55" stroke-width="9" stroke-linecap="round"/>
+    <path d="M -6,194 C 40,172 86,206 128,196 C 172,186 208,168 262,186" fill="none" stroke="#c9ffe3" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#ffffff" stroke="#0f6b45" stroke-width="3">
+      <circle cx="42.1" cy="187.2" r="6"/><circle cx="91.9" cy="196.2" r="6"/><circle cx="128" cy="196" r="6"/><circle cx="178.6" cy="183.0" r="6"/><circle cx="228.7" cy="178.9" r="6"/>
+    </g>
+  </g>
+
+  <circle cx="128" cy="128" r="123" fill="none" stroke="#49b583" stroke-width="3"/>
+  <circle cx="128" cy="128" r="116" fill="none" stroke="#9af0c4" stroke-opacity="0.16" stroke-width="1.5"/>
 </svg>
