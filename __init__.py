@@ -4,8 +4,8 @@ Align Features to Path - QGIS Plugin
 ======================================
 Mimics the ArcGIS Pro "Align Features" tool using a user-drawn alignment path.
 
-Author: Mustafa Elghazaly
-Version: 0.0.2
+Author: Mustafa Nehad Elghazaly (mostafanehad188@gmail.com)
+Version: 14.7.9
 QGIS Minimum Version: 3.16
 """
 
